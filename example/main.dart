@@ -13,11 +13,7 @@ void main() {
   log(currentUser.toString(), name: 'ChatView Utils');
 
   const otherUsers = [
-    ChatUser(
-      id: '2',
-      name: 'Simform',
-      profilePhoto: Constants.profileImage,
-    ),
+    ChatUser(id: '2', name: 'Simform', profilePhoto: Constants.profileImage),
   ];
 
   log(otherUsers.map((e) => e.toString()).toString(), name: 'ChatView Utils');

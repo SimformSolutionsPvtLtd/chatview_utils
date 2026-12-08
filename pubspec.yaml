@@ -1,11 +1,12 @@
 name: chatview_utils
 description: Utility library for the chatview and chatview_connect libraries, containing shared type declarations. It should not be used directly.
-version: 3.1.0
+version: 4.0.0
 repository: https://github.com/SimformSolutionsPvtLtd/chatview_utils
 issue_tracker: https://github.com/SimformSolutionsPvtLtd/chatview_utils/issues
 
 environment:
-  sdk: '>=3.4.0 <4.0.0'
+  sdk: '>=3.13.0 <4.0.0'
+  flutter: '>=3.47.0'
 
 dependencies:
   flutter:
@@ -14,4 +15,4 @@ dependencies:
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  flutter_lints: ^4.0.0
+  flutter_lints: ^6.0.0

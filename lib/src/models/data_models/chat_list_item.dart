@@ -68,14 +68,16 @@ class ChatListItem {
       chatRoomType: chatRoomType is Omit
           ? this.chatRoomType
           : chatRoomType as ChatRoomType,
-      typingUsers:
-          typingUsers is Omit ? this.typingUsers : typingUsers as Set<ChatUser>,
+      typingUsers: typingUsers is Omit
+          ? this.typingUsers
+          : typingUsers as Set<ChatUser>,
       userActiveStatus: userActiveStatus is Omit
           ? this.userActiveStatus
           : userActiveStatus as UserActiveStatus,
       settings: settings is Omit ? this.settings : settings as ChatSettings,
-      lastMessage:
-          lastMessage is Omit ? this.lastMessage : lastMessage as Message?,
+      lastMessage: lastMessage is Omit
+          ? this.lastMessage
+          : lastMessage as Message?,
       imageUrl: imageUrl is Omit ? this.imageUrl : imageUrl as String?,
       unreadCount: unreadCount is Omit ? this.unreadCount : unreadCount as int?,
     );

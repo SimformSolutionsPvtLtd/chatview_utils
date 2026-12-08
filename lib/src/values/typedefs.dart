@@ -31,13 +31,8 @@ typedef SuggestionItemBuilder = Widget Function(
   SuggestionItemData suggestionItemData,
 );
 
-typedef ChatSorter = int Function(
-  ChatListItem chat1,
-  ChatListItem chat2,
-);
+typedef ChatSorter = int Function(ChatListItem chat1, ChatListItem chat2);
 
-typedef UpdateChatCallback = ChatListItem Function(
-  ChatListItem previousChat,
-);
+typedef UpdateChatCallback = ChatListItem Function(ChatListItem previousChat);
 
 typedef AutoAnimateItemExtractor<T> = String Function(T item);

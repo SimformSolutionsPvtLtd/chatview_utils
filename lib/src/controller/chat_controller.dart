@@ -38,8 +38,8 @@ base class ChatController {
     required List<ChatUser> otherUsers,
     required this.currentUser,
   }) : _otherUsers = otherUsers.toMap<String, ChatUser>(
-          getKey: (user) => user.id,
-        );
+         getKey: (user) => user.id,
+       );
 
   /// Caches old message list before replacing it with a temporary new one.
   final Set<Message> _oldMessageList = {};
@@ -53,6 +53,9 @@ base class ChatController {
 
   /// Represents list of chat users
   List<ChatUser> get otherUsers => _otherUsers.values.toList();
+
+  /// Whether there is at least one other user, without copying the users.
+  bool get hasOtherUsers => _otherUsers.isNotEmpty;
 
   Map<String, ChatUser> get otherUsersMap => Map.of(_otherUsers);
 
@@ -178,10 +181,7 @@ base class ChatController {
   }
 
   /// Function for update message by Digvijaysinh Chauhan
-  void updateMessage({
-    required String messageId,
-    required Message newMessage,
-  }) {
+  void updateMessage({required String messageId, required Message newMessage}) {
     final message = initialMessageList.firstWhereOrNull(
       (message) => message.id == messageId,
     );
@@ -237,13 +237,10 @@ base class ChatController {
     Duration waitFor = Constants.scrollToLastTimerDuration,
     Duration scrollFor = Constants.scrollToAnimateDuration,
   }) {
-    Timer(
-      waitFor,
-      () {
-        if (!scrollController.hasClients) return;
-        _onScroll(duration: scrollFor);
-      },
-    );
+    Timer(waitFor, () {
+      if (!scrollController.hasClients) return;
+      _onScroll(duration: scrollFor);
+    });
   }
 
   /// Function for getting ChatUser object from user id

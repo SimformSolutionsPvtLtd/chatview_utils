@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import '../extensions/extensions.dart';
 import '../values/typedefs.dart';
@@ -25,14 +25,11 @@ class ItemState<T> {
 
 class AutoAnimateSliverListController<T> {
   AutoAnimateSliverListController({
-    required List<T> items,
-    required AutoAnimateItemExtractor<T> itemKeyExtractor,
-    Duration animationDuration = const Duration(milliseconds: 400),
-    bool enableMoveAnimation = true,
-  })  : _enableMoveAnimation = enableMoveAnimation,
-        _items = items,
-        _itemKeyExtractor = itemKeyExtractor,
-        _animationDuration = animationDuration;
+    required this._items,
+    required this._itemKeyExtractor,
+    this._animationDuration = const Duration(milliseconds: 400),
+    this._enableMoveAnimation = true,
+  });
 
   final AutoAnimateItemExtractor<T> _itemKeyExtractor;
   final Duration _animationDuration;
@@ -112,8 +109,8 @@ class AutoAnimateSliverListController<T> {
     if (_isNewItemAddedAtTop && _currentItems.isNotEmpty) {
       // Estimate new item height based on existing items
       final firstOldKey = _itemKeyExtractor(_currentItems[0]);
-      final renderBox =
-          _itemKeys[firstOldKey]?.currentContext?.findRenderObject();
+      final renderBox = _itemKeys[firstOldKey]?.currentContext
+          ?.findRenderObject();
       if (renderBox is RenderBox && renderBox.hasSize) {
         _newItemHeight = renderBox.size.height;
       } else {
@@ -184,8 +181,8 @@ class AutoAnimateSliverListController<T> {
   /// Removes an item by its key with animation
   void removeItem(String key, {bool shouldAnimate = true}) {
     final item = _currentItems.cast<T?>().firstWhereOrNull(
-          (item) => item != null && _itemKeyExtractor(item) == key,
-        );
+      (item) => item != null && _itemKeyExtractor(item) == key,
+    );
     if (item == null) return;
 
     _onRemoveItem(item, shouldAnimate: shouldAnimate);
@@ -213,12 +210,10 @@ class AutoAnimateSliverListController<T> {
       // Remove immediately without animation
       _currentItems.removeAt(itemIndex);
       final currentItemsLength = _currentItems.length;
-      _cleanupRemovedItems(
-        {
-          for (var i = 0; i < currentItemsLength; i++)
-            if (_currentItems[i] case final item) _itemKeyExtractor(item),
-        },
-      );
+      _cleanupRemovedItems({
+        for (var i = 0; i < currentItemsLength; i++)
+          if (_currentItems[i] case final item) _itemKeyExtractor(item),
+      });
       _updateController.add(null);
       return;
     }
@@ -272,7 +267,8 @@ class AutoAnimateSliverListController<T> {
     required TickerProvider tickerProvider,
     AnimationController? moveController,
   }) {
-    final controller = moveController ??
+    final controller =
+        moveController ??
         AnimationController(
           value: 1,
           duration: _animationDuration,
@@ -331,7 +327,7 @@ class AutoAnimateSliverListController<T> {
     required List<T> updatedItems,
     bool forceUpdate = false,
   }) {
-    this._tickerProvider = tickerProvider;
+    _tickerProvider = tickerProvider;
     if (!forceUpdate && (_isAddingItem || _isRemovingItem)) return;
 
     final newItems = List<T>.from(_items);
@@ -394,12 +390,12 @@ class AutoAnimateSliverListController<T> {
       if (_itemStates.containsKey(key)) {
         final itemState = _itemStates[key]!;
         // Only animate if item actually moved and
-        // not just shifted due to insertion
+        // not just shifted due to insertion.
+        // `oldPositions.length == newItemsLength` means no new item inserted.
         if (oldIndex != null &&
-                oldIndex != newIndex &&
-                _enableMoveAnimation &&
-                oldPositions.length == newItemsLength // No new item inserted
-            ) {
+            oldIndex != newIndex &&
+            _enableMoveAnimation &&
+            oldPositions.length == newItemsLength) {
           needsReorder = true;
 
           // Calculate the offset this item needs to move
@@ -434,7 +430,7 @@ class AutoAnimateSliverListController<T> {
           key: key,
           currentIndex: i,
           item: newItems[i],
-          tickerProvider: this._tickerProvider ?? tickerProvider,
+          tickerProvider: _tickerProvider ?? tickerProvider,
         );
         _updateController.add(null);
       }
@@ -450,8 +446,9 @@ class AutoAnimateSliverListController<T> {
   }
 
   void _cleanupRemovedItems(Set<String> newItemKeys) {
-    final keysToRemove =
-        _itemStates.keys.where((key) => !newItemKeys.contains(key)).toList();
+    final keysToRemove = _itemStates.keys
+        .where((key) => !newItemKeys.contains(key))
+        .toList();
     final keysToRemoveLength = keysToRemove.length;
     for (var i = 0; i < keysToRemoveLength; i++) {
       final key = keysToRemove[i];
@@ -462,7 +459,7 @@ class AutoAnimateSliverListController<T> {
   }
 
   void initialize({required TickerProvider tickerProvider}) {
-    this._tickerProvider = tickerProvider;
+    _tickerProvider = tickerProvider;
 
     final currentItemsLength = _currentItems.length;
     for (var i = 0; i < currentItemsLength; i++) {

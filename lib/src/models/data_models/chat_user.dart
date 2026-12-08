@@ -51,7 +51,8 @@ class ChatUser {
       id: json[idKey]?.toString() ?? '',
       name: json[nameKey]?.toString() ?? '',
       profilePhoto: json[profilePhotoKey]?.toString(),
-      imageType: ImageType.tryParse(json['imageType']?.toString()) ??
+      imageType:
+          ImageType.tryParse(json['imageType']?.toString()) ??
           ImageType.network,
       defaultAvatarImage:
           json['defaultAvatarImage']?.toString() ?? Constants.profileImage,
@@ -89,7 +90,7 @@ class ChatUser {
 
   /// Progress indicator builder for network image
   final NetworkImageProgressIndicatorBuilder?
-      networkImageProgressIndicatorBuilder;
+  networkImageProgressIndicatorBuilder;
 
   Map<String, dynamic> toJson({ChatUserConfigBase? config}) {
     return {
@@ -113,8 +114,9 @@ class ChatUser {
       id: id ?? this.id,
       name: name ?? this.name,
       imageType: imageType ?? this.imageType,
-      profilePhoto:
-          forceNullValue ? profilePhoto : profilePhoto ?? this.profilePhoto,
+      profilePhoto: forceNullValue
+          ? profilePhoto
+          : profilePhoto ?? this.profilePhoto,
       defaultAvatarImage: defaultAvatarImage ?? this.defaultAvatarImage,
     );
   }

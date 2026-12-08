@@ -1,4 +1,4 @@
-library chatview_utils;
+library;
 
 export 'src/controller/auto_animated_sliver_list_controller.dart';
 export 'src/controller/chat_controller.dart';

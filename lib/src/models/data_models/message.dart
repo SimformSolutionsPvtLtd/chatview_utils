@@ -37,21 +37,18 @@ class Message {
     this.messageType = MessageType.text,
     this.voiceMessageDuration,
     DateTime? updatedAt,
-    @Deprecated(
-      'Use updatedAt instead.',
-    )
-    DateTime? updateAt,
+    @Deprecated('Use updatedAt instead.') DateTime? updateAt,
     this.update,
     MessageStatus status = MessageStatus.pending,
     Reaction? reaction,
-  })  : updatedAt = updatedAt ?? updateAt,
-        reaction = reaction ?? Reaction(reactions: [], reactedUserIds: []),
-        _status = ValueNotifier(status),
-        assert(
-          defaultTargetPlatform.isAudioWaveformsSupported ||
-              !messageType.isVoice,
-          'Voice messages are only supported with android and ios platform',
-        );
+  }) : updatedAt = updatedAt ?? updateAt,
+       reaction = reaction ?? Reaction(reactions: [], reactedUserIds: []),
+       _status = ValueNotifier(status),
+       assert(
+         defaultTargetPlatform.isAudioWaveformsSupported ||
+             !messageType.isVoice,
+         'Voice messages are only supported with android and ios platform',
+       );
 
   factory Message.fromJson(Map<String, dynamic> json) {
     final replyMessageData = json[_replyMessage];
@@ -69,15 +66,18 @@ class Message {
       reaction: reactionData is Map<String, dynamic>
           ? Reaction.fromJson(reactionData)
           : Reaction(reactions: [], reactedUserIds: []),
-      messageType: MessageType.tryParse(json['message_type']?.toString()) ??
+      messageType:
+          MessageType.tryParse(json['message_type']?.toString()) ??
           MessageType.text,
       voiceMessageDuration: Duration(
         microseconds: int.tryParse(json[_voiceMessageDuration].toString()) ?? 0,
       ),
-      status: MessageStatus.tryParse(json['status']?.toString()) ??
+      status:
+          MessageStatus.tryParse(json['status']?.toString()) ??
           MessageStatus.pending,
       update: updateData is Map<String, dynamic> ? updateData : null,
-      updatedAt: DateTime.tryParse(json[_updatedAt].toString()) ??
+      updatedAt:
+          DateTime.tryParse(json[_updatedAt].toString()) ??
           DateTime.tryParse(json[_updateAt].toString()),
     );
   }
@@ -120,9 +120,7 @@ class Message {
   ///
   /// This getter is kept for backward compatibility and will be removed
   /// in a future version.
-  @Deprecated(
-    'Use updatedAt instead.',
-  )
+  @Deprecated('Use updatedAt instead.')
   DateTime? get updateAt => updatedAt;
 
   final Map<String, dynamic>? update;
@@ -193,10 +191,7 @@ class Message {
     Duration? voiceMessageDuration,
     MessageStatus? status,
     DateTime? updatedAt,
-    @Deprecated(
-      'Use updatedAt instead.',
-    )
-    DateTime? updateAt,
+    @Deprecated('Use updatedAt instead.') DateTime? updateAt,
     Map<String, dynamic>? update,
     bool forceNullValue = false,
   }) {
@@ -245,16 +240,16 @@ class Message {
 
   @override
   int get hashCode => Object.hashAllUnordered([
-        id,
-        message,
-        createdAt,
-        sentBy,
-        replyMessage,
-        reaction,
-        messageType,
-        voiceMessageDuration,
-        status,
-        update,
-        updatedAt,
-      ]);
+    id,
+    message,
+    createdAt,
+    sentBy,
+    replyMessage,
+    reaction,
+    messageType,
+    voiceMessageDuration,
+    status,
+    update,
+    updatedAt,
+  ]);
 }

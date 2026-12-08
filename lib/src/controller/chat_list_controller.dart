@@ -11,26 +11,22 @@ base class ChatListController {
   ChatListController({
     required List<ChatListItem> initialChatList,
     required this.scrollController,
-    bool disposeOtherResources = true,
+    this._disposeOtherResources = true,
     bool sortEnable = true,
     ChatSorter? chatSorter,
-  }) : _disposeOtherResources = disposeOtherResources {
+  }) {
     _animatedListController = AutoAnimateSliverListController<ChatListItem>(
       items: initialChatList,
       itemKeyExtractor: (item) => item.id,
     );
 
-    chatListStream = _chatListStreamController.stream.map(
-      (chatMap) {
-        final chatList = chatMap.values.toList();
-        if (sortEnable) {
-          chatList.sort(
-            chatSorter ?? ChatListSortBy.pinFirstByPinTime.sort,
-          );
-        }
-        return chatList;
-      },
-    );
+    chatListStream = _chatListStreamController.stream.map((chatMap) {
+      final chatList = chatMap.values.toList();
+      if (sortEnable) {
+        chatList.sort(chatSorter ?? ChatListSortBy.pinFirstByPinTime.sort);
+      }
+      return chatList;
+    });
 
     final chatListLength = initialChatList.length;
 
@@ -52,7 +48,7 @@ base class ChatListController {
   }
 
   late final AutoAnimateSliverListController<ChatListItem>
-      _animatedListController;
+  _animatedListController;
 
   /// Internal use only. Do not use explicitly.
   AutoAnimateSliverListController<ChatListItem> get animatedListController =>
@@ -108,12 +104,10 @@ base class ChatListController {
   /// Function for loading data while pagination.
   void loadMoreChats(List<ChatListItem> chatList) {
     final chatListLength = chatList.length;
-    _chatListMap.addAll(
-      {
-        for (var i = 0; i < chatListLength; i++)
-          if (chatList[i] case final chat) chat.id: chat,
-      },
-    );
+    _chatListMap.addAll({
+      for (var i = 0; i < chatListLength; i++)
+        if (chatList[i] case final chat) chat.id: chat,
+    });
     if (_chatListStreamController.isClosed) return;
     _chatListStreamController.add(_chatListMap);
   }

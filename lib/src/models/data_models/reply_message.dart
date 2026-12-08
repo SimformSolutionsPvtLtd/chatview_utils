@@ -33,17 +33,17 @@ class ReplyMessage {
   });
 
   factory ReplyMessage.fromJson(Map<String, dynamic> json) => ReplyMessage(
-        message: json['message']?.toString() ?? '',
-        replyBy: json['replyBy']?.toString() ?? '',
-        replyTo: json['replyTo']?.toString() ?? '',
-        messageType: MessageType.tryParse(json['message_type']?.toString()) ??
-            MessageType.text,
-        messageId: json['id']?.toString() ?? '',
-        voiceMessageDuration: Duration(
-          microseconds:
-              int.tryParse(json['voiceMessageDuration'].toString()) ?? 0,
-        ),
-      );
+    message: json['message']?.toString() ?? '',
+    replyBy: json['replyBy']?.toString() ?? '',
+    replyTo: json['replyTo']?.toString() ?? '',
+    messageType:
+        MessageType.tryParse(json['message_type']?.toString()) ??
+        MessageType.text,
+    messageId: json['id']?.toString() ?? '',
+    voiceMessageDuration: Duration(
+      microseconds: int.tryParse(json['voiceMessageDuration'].toString()) ?? 0,
+    ),
+  );
 
   /// Provides reply message.
   final String message;
@@ -66,13 +66,13 @@ class ReplyMessage {
   final String messageId;
 
   Map<String, dynamic> toJson() => {
-        'message': message,
-        'replyBy': replyBy,
-        'replyTo': replyTo,
-        'message_type': messageType.name,
-        'id': messageId,
-        'voiceMessageDuration': voiceMessageDuration?.inMicroseconds,
-      };
+    'message': message,
+    'replyBy': replyBy,
+    'replyTo': replyTo,
+    'message_type': messageType.name,
+    'id': messageId,
+    'voiceMessageDuration': voiceMessageDuration?.inMicroseconds,
+  };
 
   ReplyMessage copyWith({
     String? messageId,

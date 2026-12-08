@@ -1,3 +1,10 @@
+## 4.0.0
+
+* **Breaking**: [29](https://github.com/SimformSolutionsPvtLtd/chatview_utils/pull/29) Raise the minimum Dart SDK to 3.13 and Flutter to 3.47, matching chatview 4.0.0.
+* **Chore**: Use `flutter/widgets.dart` instead of the deprecated Material/Cupertino imports.
+* **Chore**: Update `flutter_lints` to 6.0.0 and reformat with the new Dart formatter style.
+* **Feat**: Add `hasOtherUsers` getter to `ChatController` to check for other users without copying them.
+
 ## 3.1.0
 
 * **Fix**: [26](https://github.com/SimformSolutionsPvtLtd/chatview_utils/pull/26) Rename `updateAt` to `updatedAt` in `Message` model for consistency

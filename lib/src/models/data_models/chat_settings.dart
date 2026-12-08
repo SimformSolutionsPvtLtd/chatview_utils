@@ -1,4 +1,4 @@
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/widgets.dart';
 
 import '../../values/enumeration.dart';
 import '../../values/typedefs.dart';
@@ -22,8 +22,9 @@ class ChatSettings {
     Defaulted<DateTime>? pinTime = const Omit(),
   }) {
     return ChatSettings(
-      muteStatus:
-          muteStatus is Omit ? this.muteStatus : muteStatus as MuteStatus,
+      muteStatus: muteStatus is Omit
+          ? this.muteStatus
+          : muteStatus as MuteStatus,
       pinStatus: pinStatus is Omit ? this.pinStatus : pinStatus as PinStatus,
       pinTime: pinTime is Omit ? this.pinTime : pinTime as DateTime?,
     );

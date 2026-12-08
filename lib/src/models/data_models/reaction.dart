@@ -25,30 +25,28 @@ class Reaction {
 
   factory Reaction.fromJson(Map<String, dynamic> json) {
     final reactionsData = json['reactions'];
-    final reactionsList =
-        reactionsData is List<dynamic> ? reactionsData : <dynamic>[];
+    final reactionsList = reactionsData is List<dynamic>
+        ? reactionsData
+        : <dynamic>[];
 
     final reactionsListLength = reactionsList.length;
     final reactions = <String>[
       for (var i = 0; i < reactionsListLength; i++)
-        if (reactionsList[i]?.toString() case final reaction?) reaction,
+        ?reactionsList[i]?.toString(),
     ];
 
     final reactedUserIdsData = json['reactedUserIds'];
-    final reactedUserIdList =
-        reactedUserIdsData is List<dynamic> ? reactedUserIdsData : <dynamic>[];
+    final reactedUserIdList = reactedUserIdsData is List<dynamic>
+        ? reactedUserIdsData
+        : <dynamic>[];
 
     final reactedUserIdListLength = reactedUserIdList.length;
     final reactedUserIds = <String>[
       for (var i = 0; i < reactedUserIdListLength; i++)
-        if (reactedUserIdList[i]?.toString() case final reactedUserId?)
-          reactedUserId,
+        ?reactedUserIdList[i]?.toString(),
     ];
 
-    return Reaction(
-      reactions: reactions,
-      reactedUserIds: reactedUserIds,
-    );
+    return Reaction(reactions: reactions, reactedUserIds: reactedUserIds);
   }
 
   /// Provides list of reaction in single message.
@@ -58,14 +56,11 @@ class Reaction {
   final List<String> reactedUserIds;
 
   Map<String, dynamic> toJson() => {
-        'reactions': reactions,
-        'reactedUserIds': reactedUserIds,
-      };
+    'reactions': reactions,
+    'reactedUserIds': reactedUserIds,
+  };
 
-  Reaction copyWith({
-    List<String>? reactions,
-    List<String>? reactedUserIds,
-  }) {
+  Reaction copyWith({List<String>? reactions, List<String>? reactedUserIds}) {
     return Reaction(
       reactions: reactions ?? this.reactions,
       reactedUserIds: reactedUserIds ?? this.reactedUserIds,

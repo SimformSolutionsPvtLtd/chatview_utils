@@ -21,6 +21,7 @@
  */
 
 import 'package:flutter/widgets.dart';
+
 import '../../values/typedefs.dart';
 
 final class SuggestionItemConfig {

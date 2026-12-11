@@ -4,6 +4,7 @@
 * **Chore**: Use `flutter/widgets.dart` instead of the deprecated Material/Cupertino imports.
 * **Chore**: Update `flutter_lints` to 6.0.0 and reformat with the new Dart formatter style.
 * **Feat**: Add `hasOtherUsers` getter to `ChatController` to check for other users without copying them.
+* **Feat**: [30](https://github.com/SimformSolutionsPvtLtd/chatview_utils/pull/30) Allow voice messages on macOS.
 
 ## 3.1.0
 

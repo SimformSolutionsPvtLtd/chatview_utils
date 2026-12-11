@@ -8,9 +8,11 @@ extension TargetPlatformExtension on TargetPlatform {
 
   bool get isIOS => this == TargetPlatform.iOS;
 
-  // TODO(YASH): As audio_waveforms(https://pub.dev/packages/audio_waveforms)
-  //  only supports Android & iOS as of now.
-  bool get isAudioWaveformsSupported => isIOS || isAndroid;
+  bool get isMacOS => this == TargetPlatform.macOS;
+
+  /// audio_waveforms records and plays voice messages on Android, iOS and
+  /// macOS.
+  bool get isAudioWaveformsSupported => isIOS || isAndroid || isMacOS;
 }
 
 extension ReplyMessageExteension on ReplyMessage {

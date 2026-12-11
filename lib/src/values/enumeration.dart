@@ -34,7 +34,7 @@ enum MessageType {
   image,
   text,
 
-  /// Only supported on android and ios
+  /// Only supported on Android, iOS and macOS.
   voice,
   custom;
 

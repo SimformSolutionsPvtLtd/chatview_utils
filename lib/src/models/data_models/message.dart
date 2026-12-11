@@ -47,7 +47,7 @@ class Message {
        assert(
          defaultTargetPlatform.isAudioWaveformsSupported ||
              !messageType.isVoice,
-         'Voice messages are only supported with android and ios platform',
+         'Voice messages are only supported on Android, iOS and macOS',
        );
 
   factory Message.fromJson(Map<String, dynamic> json) {

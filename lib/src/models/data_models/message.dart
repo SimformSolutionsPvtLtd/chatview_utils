@@ -38,6 +38,7 @@ class Message {
     this.voiceMessageDuration,
     DateTime? updatedAt,
     @Deprecated('Use updatedAt instead.') DateTime? updateAt,
+    this.editedAt,
     this.update,
     MessageStatus status = MessageStatus.pending,
     Reaction? reaction,
@@ -79,6 +80,7 @@ class Message {
       updatedAt:
           DateTime.tryParse(json[_updatedAt].toString()) ??
           DateTime.tryParse(json[_updateAt].toString()),
+      editedAt: DateTime.tryParse(json[_editedAt].toString()),
     );
   }
 
@@ -87,6 +89,7 @@ class Message {
   static const String _voiceMessageDuration = 'voice_message_duration';
   static const String _updateAt = 'update_at';
   static const String _updatedAt = 'updated_at';
+  static const String _editedAt = 'edited_at';
   static const String _update = 'update';
 
   /// Unique identifier for the message.
@@ -113,7 +116,11 @@ class Message {
   /// {@macro chatview_utils.enumeration.MessageType}
   final MessageType messageType;
 
-  /// The date and time when the message was last updated.
+  /// The date and time when the message was last updated, as set by your app or
+  /// backend, for example for a reaction.
+  ///
+  /// An edit does not always change it. Use [editedAt] to check whether the
+  /// message was edited.
   final DateTime? updatedAt;
 
   /// Deprecated. Use [updatedAt] instead.
@@ -122,6 +129,10 @@ class Message {
   /// in a future version.
   @Deprecated('Use updatedAt instead.')
   DateTime? get updateAt => updatedAt;
+
+  /// The date and time when the sender last edited the message content, or
+  /// `null` if the message was never edited.
+  final DateTime? editedAt;
 
   final Map<String, dynamic>? update;
 
@@ -163,6 +174,7 @@ class Message {
       data[_voiceMessageDuration] = voiceMessageDuration?.inMicroseconds;
       data[_updatedAt] = updatedAt?.toIso8601String();
       data[_updateAt] = updatedAt?.toIso8601String();
+      data[_editedAt] = editedAt?.toIso8601String();
       data[_update] = update;
     } else {
       if (!replyMessage.isEmpty) data[_replyMessage] = replyMessage.toJson();
@@ -174,12 +186,20 @@ class Message {
         data[_updatedAt] = updatedAt.toIso8601String();
         data[_updateAt] = updatedAt.toIso8601String();
       }
+      if (editedAt case final editedAt?) {
+        data[_editedAt] = editedAt.toIso8601String();
+      }
       if (update?.isNotEmpty ?? false) data[_update] = update;
     }
 
     return data;
   }
 
+  /// Creates a copy of this message with the given fields replaced.
+  ///
+  /// If [forceNullValue] is `true`, [voiceMessageDuration], [updatedAt],
+  /// [editedAt] and [update] are set to `null` unless they are passed again.
+  /// Clearing [editedAt] means the message no longer counts as edited.
   Message copyWith({
     String? id,
     String? message,
@@ -192,6 +212,7 @@ class Message {
     MessageStatus? status,
     DateTime? updatedAt,
     @Deprecated('Use updatedAt instead.') DateTime? updateAt,
+    DateTime? editedAt,
     Map<String, dynamic>? update,
     bool forceNullValue = false,
   }) {
@@ -212,6 +233,7 @@ class Message {
           : resolvedUpdatedAt ?? this.updatedAt,
       // this.updateAt is stored in the local updatedAt variable
       // so no need to pass this.updateAt
+      editedAt: forceNullValue ? editedAt : editedAt ?? this.editedAt,
       update: forceNullValue ? update : update ?? this.update,
       status: status ?? this.status,
     );
@@ -235,7 +257,8 @@ class Message {
         other.voiceMessageDuration == voiceMessageDuration &&
         other.status == status &&
         mapEquals(other.update, update) &&
-        other.updatedAt == updatedAt;
+        other.updatedAt == updatedAt &&
+        other.editedAt == editedAt;
   }
 
   @override
@@ -251,5 +274,6 @@ class Message {
     status,
     update,
     updatedAt,
+    editedAt,
   ]);
 }

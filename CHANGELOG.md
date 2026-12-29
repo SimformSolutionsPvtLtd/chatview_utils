@@ -5,6 +5,8 @@
 * **Chore**: Update `flutter_lints` to 6.0.0 and reformat with the new Dart formatter style.
 * **Feat**: Add `hasOtherUsers` getter to `ChatController` to check for other users without copying them.
 * **Feat**: [30](https://github.com/SimformSolutionsPvtLtd/chatview_utils/pull/30) Allow voice messages on macOS.
+* **Feat**: [31](https://github.com/SimformSolutionsPvtLtd/chatview_utils/pull/31) Add `editedAt` to `Message`, the time of the last edit. `updatedAt` can also change for other updates, such as reactions.
+* **Fix**: [31](https://github.com/SimformSolutionsPvtLtd/chatview_utils/pull/31) Keep `updatedAt`, `voiceMessageDuration` and `update` of a message when a reaction is set with `ChatController.setReaction()`.
 
 ## 3.1.0
 

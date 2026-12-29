@@ -218,16 +218,8 @@ base class ChatController {
         ..reactions.add(emoji)
         ..reactedUserIds.add(userId);
     }
-    initialMessageList[indexOfMessage] = Message(
-      id: messageId,
-      message: message.message,
-      createdAt: message.createdAt,
-      sentBy: message.sentBy,
-      replyMessage: message.replyMessage,
-      reaction: message.reaction,
-      messageType: message.messageType,
-      status: message.status,
-    );
+    // Deliberately replaces the message with a new `Message` object.
+    initialMessageList[indexOfMessage] = message.copyWith();
     if (messageStreamController.isClosed) return;
     messageStreamController.sink.add(initialMessageList);
   }

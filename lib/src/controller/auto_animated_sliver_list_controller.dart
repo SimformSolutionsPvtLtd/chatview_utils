@@ -45,7 +45,12 @@ class AutoAnimateSliverListController<T> {
   var _isNewItemAddedAtTop = false;
   var _newItemHeight = 0.0;
   var _isAddingItem = false;
-  var _isRemovingItem = false;
+
+  /// Whether [updateItemsWithAnimation] ignored an update because an item was
+  /// being added or removed.
+  var _hasSkippedUpdate = false;
+
+  bool get _isRemovingItem => _removingItems.isNotEmpty;
 
   List<T> get items => _items;
 
@@ -73,6 +78,11 @@ class AutoAnimateSliverListController<T> {
   /// them without animation If no pinned items, it will be added
   /// at top with animation
   void addItem(T newItem, {required bool Function(T item) isPinned}) {
+    // The end of a removal animation removes every item with its key, so finish
+    // a pending removal now or it would also remove the new item.
+    final key = _itemKeyExtractor(newItem);
+    if (_removingItems.contains(key)) removeItem(key, shouldAnimate: false);
+
     // Count pinned items at the top
     var pinnedCount = 0;
 
@@ -162,11 +172,12 @@ class AutoAnimateSliverListController<T> {
         ..value = 0
         ..forward();
 
-      // Animate all existing items down when new item added at top
+      // Animate all existing items down when new item added at top. Restarting
+      // the animation of an item being removed would cancel its removal.
       for (var i = position + 1; i < _currentItems.length; i++) {
         final itemKey = _itemKeyExtractor(_currentItems[i]);
         final itemState = _itemStates[itemKey];
-        if (itemState != null) {
+        if (itemState != null && !itemState.isRemoving) {
           itemState.moveController
             ..value = 0
             ..forward();
@@ -218,7 +229,6 @@ class AutoAnimateSliverListController<T> {
       return;
     }
 
-    _isRemovingItem = true;
     _removingItems.add(key);
 
     // Mark item as removing
@@ -251,8 +261,15 @@ class AutoAnimateSliverListController<T> {
         _itemStates.remove(key);
         _itemKeys.remove(key);
 
-        // Reset the removing flag
-        _isRemovingItem = _removingItems.isNotEmpty;
+        // Apply the latest items if an update was skipped during the removal.
+        // It is skipped again while other items are still being removed.
+        final provider = _tickerProvider;
+        if (_hasSkippedUpdate && provider != null) {
+          updateItemsWithAnimation(
+            tickerProvider: provider,
+            updatedItems: _items,
+          );
+        }
 
         _updateController.add(null);
       });
@@ -328,7 +345,8 @@ class AutoAnimateSliverListController<T> {
     bool forceUpdate = false,
   }) {
     _tickerProvider = tickerProvider;
-    if (!forceUpdate && (_isAddingItem || _isRemovingItem)) return;
+    _hasSkippedUpdate = !forceUpdate && (_isAddingItem || _isRemovingItem);
+    if (_hasSkippedUpdate) return;
 
     final newItems = List<T>.from(_items);
     final newItemKeys = <String>{};
@@ -455,6 +473,7 @@ class AutoAnimateSliverListController<T> {
       _itemStates[key]?.moveController.dispose();
       _itemStates.remove(key);
       _itemKeys.remove(key);
+      _removingItems.remove(key);
     }
   }
 
@@ -504,7 +523,7 @@ class AutoAnimateSliverListController<T> {
     _isNewItemAddedAtTop = false;
     _newItemHeight = 0.0;
     _isAddingItem = false;
-    _isRemovingItem = false;
+    _hasSkippedUpdate = false;
     _tickerProvider = null;
   }
 }

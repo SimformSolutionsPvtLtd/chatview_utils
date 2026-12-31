@@ -7,6 +7,7 @@
 * **Feat**: [30](https://github.com/SimformSolutionsPvtLtd/chatview_utils/pull/30) Allow voice messages on macOS.
 * **Feat**: [31](https://github.com/SimformSolutionsPvtLtd/chatview_utils/pull/31) Add `editedAt` to `Message`, the time of the last edit. `updatedAt` can also change for other updates, such as reactions.
 * **Fix**: [31](https://github.com/SimformSolutionsPvtLtd/chatview_utils/pull/31) Keep `updatedAt`, `voiceMessageDuration` and `update` of a message when a reaction is set with `ChatController.setReaction()`.
+* **Fix**: [32](https://github.com/SimformSolutionsPvtLtd/chatview_utils/pull/32) Fix a chat missing from the chat list when it is added back before its removal animation ends, a removed chat staying in the list when another chat is added at the same time, and chat list updates being ignored while a chat is being removed.
 
 ## 3.1.0
 
